@@ -13,7 +13,7 @@ const ProductsSearchPage = () => {
     const ProductSearch = () => ( <form action="#" method="GET" className="grid flex-1 grid-cols-1 border border-gray-200 rounded py-2 px-4">
                       <input
                       onChange={(e) => setSearch(e.target.value)}
-                      value={search}
+                      value={search as string}
                         name="search"
                         placeholder="Search"
                         aria-label="Search"

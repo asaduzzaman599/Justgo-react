@@ -7,7 +7,7 @@ export interface FetchProductsParams {
   page: number  | null
   search: string | null      
   category: string | null  
-  sort: SortType 
+  sort: SortType | null  
 }
 
 export async function fetchProducts({
