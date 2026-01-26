@@ -1,11 +1,11 @@
 import axios from "axios"
 
-const BASE = import.meta.env.VITE_API_BASE_URL
+const BASE = import.meta.env.VITE_API_BASE_URL ??  'https://dummyjson.com'
 export type SortType = 'price_asc' | 'price_desc'
 
 export interface FetchProductsParams {
-  page: number 
-  search: string      
+  page: number  | null
+  search: string | null      
   category: string | null  
   sort: SortType 
 }

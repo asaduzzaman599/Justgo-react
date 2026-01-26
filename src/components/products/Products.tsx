@@ -21,7 +21,7 @@ export default function Products({searchElemet}: Props) {
   return (
     <ProductsFilterWrapper searchElemet={searchElemet}>
       {/* <ProductList /> */}
-      <ProductsTable />
+          <ProductsTable />
     </ProductsFilterWrapper>
   )
 }

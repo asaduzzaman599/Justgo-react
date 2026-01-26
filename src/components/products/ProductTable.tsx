@@ -5,6 +5,7 @@ import type { TableHeaderType } from '../../types/table'
 import { useProducts } from '../../hooks/products'
 import { useInView } from 'react-intersection-observer'
 import { useEffect } from 'react'
+import TableSkeleton from '../skeleton/TableSkeleton'
 
 export default function ProductsTable() {
   const navigate = useNavigate()
@@ -20,7 +21,7 @@ export default function ProductsTable() {
     }
   }, [inView])
 
-  if (isLoading) return <div className="p-6">Loading...</div>
+  if (isLoading) return <TableSkeleton />
 
   const productHeaders: TableHeaderType<ProductType> = [
     { label: 'Title', key: 'title' },

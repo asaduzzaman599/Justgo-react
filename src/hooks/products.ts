@@ -8,6 +8,7 @@ export function useProducts() {
   const { search, category, sort } = useProductFilters()
 
   return useInfiniteQuery({
+    //  keepPreviousData: true,
     queryKey: ['products', { search, category, sort }],
     queryFn: async ({ pageParam = 0 }) => {
       return fetchProducts({ page: pageParam, search, category, sort })
