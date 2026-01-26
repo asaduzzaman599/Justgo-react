@@ -1,9 +1,10 @@
 import React from 'react';
+import Settings from '../components/settings/Settings';
 
 const SettingsPage = () => {
     return (
         <div>
-            Settings Page
+            <Settings />
         </div>
     );
 };
