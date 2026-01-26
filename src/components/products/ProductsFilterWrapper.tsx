@@ -6,12 +6,14 @@ import { XMarkIcon } from '@heroicons/react/24/outline'
 import { ChevronDownIcon, PlusIcon } from '@heroicons/react/20/solid'
 import { useCategories } from '../../hooks/products'
 import Loading from '../Loading'
+import { useProductFilters } from '../../store/product'
 
 interface Props  {
   children: React.ReactNode
 }
 
 export default function ProductsFilterWrapper({children}: Props) {
+  const { category, setCategory } = useProductFilters()
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
   const {data, isLoading} = useCategories()
 
@@ -23,6 +25,15 @@ const filters = [
     options: data?.map(i=>({ value: i.slug, label: i.name })),
   }
 ]
+
+
+  const handleToggle = (value: string) => {
+    if (category === value) {
+      setCategory('')
+    } else {
+      setCategory(value)
+    }
+  }
   return (
     <div className="bg-white">
       <div>
@@ -79,6 +90,8 @@ const filters = [
                                     name={`${section.id}[]`}
                                     type="checkbox"
                                     className="col-start-1 row-start-1 appearance-none rounded border border-gray-300 bg-white checked:border-indigo-600 checked:bg-indigo-600 indeterminate:border-indigo-600 indeterminate:bg-indigo-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:border-gray-300 disabled:bg-gray-100 disabled:checked:bg-gray-100 forced-colors:appearance-auto"
+                                    checked={option.value == category}
+                                    onChange={() => handleToggle(option.value)}
                                   />
                                   <svg
                                     fill="none"
@@ -150,6 +163,8 @@ const filters = [
                                     name={`${section.id}[]`}
                                     type="checkbox"
                                     className="col-start-1 row-start-1 appearance-none rounded border border-gray-300 bg-white checked:border-indigo-600 checked:bg-indigo-600 indeterminate:border-indigo-600 indeterminate:bg-indigo-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:border-gray-300 disabled:bg-gray-100 disabled:checked:bg-gray-100 forced-colors:appearance-auto"
+                                    checked={option.value == category}
+                                    onChange={() => handleToggle(option.value)}
                                   />
                                   <svg
                                     fill="none"
@@ -187,7 +202,7 @@ const filters = [
             </aside>
 
             {/* Product grid */}
-            <div className="mt-6 lg:col-span-2 lg:mt-0 xl:col-span-3">
+            <div className=" lg:col-span-2 lg:mt-0 xl:col-span-3 h-full overflow-auto">
                 {children}
             </div>
           </div>

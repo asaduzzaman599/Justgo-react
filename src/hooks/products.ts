@@ -1,16 +1,27 @@
-import { useQuery } from '@tanstack/react-query'
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import { fetchCategories, fetchProduct, fetchProducts } from '../api/products'
 import type { ProductType } from '../types/product'
 import type { Category } from '../types/categories'
-
+import { useProductFilters } from '../store/product'
 
 export function useProducts() {
-return useQuery({
-queryKey: ['products'],
-queryFn: () => fetchProducts(),
-})
-}
+  const { search, category, sort } = useProductFilters()
 
+  return useInfiniteQuery({
+    queryKey: ['products', { search, category, sort }],
+    queryFn: async ({ pageParam = 0 }) => {
+      return fetchProducts({ page: pageParam, search, category, sort })
+    },
+    getNextPageParam: (lastPage, allPages) => {
+      const loadedItems = allPages.reduce((acc, p) => acc + p.products?.length, 0)
+      if (loadedItems < lastPage.total) {
+        return allPages.length * 20 
+      }
+      return undefined
+    },
+    initialPageParam: 0, 
+  })
+}
 
 export function useProduct(id: string) {
 return useQuery<ProductType>({

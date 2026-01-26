@@ -41,7 +41,7 @@ export default function Table<T extends { id: number }>({
                   key={key.toString() + item.id}
                   className="px-5 py-4 text-sm text-gray-700 whitespace-nowrap"
                 >
-                  {String(item[key])}
+                  {String(item[key] ?? '--')}
                 </td>
               ))}
             </tr>

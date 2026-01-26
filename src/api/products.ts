@@ -1,17 +1,37 @@
 import axios from "axios"
 
 const BASE = import.meta.env.VITE_API_BASE_URL
+export type SortType = 'price_asc' | 'price_desc'
 
+export interface FetchProductsParams {
+  page: number 
+  search: string      
+  category: string | null  
+  sort: SortType 
+}
 
-export async function fetchProducts() {
+export async function fetchProducts({
+  page,
+  search,
+  category,
+  sort,
+}: FetchProductsParams) {
     
 
-const url = `${BASE}/products?limit=20&skip=0`
+ const limit = 20
+  let url = `${BASE}/products`
 
+  if (category) url += `/category/${encodeURIComponent(category)}`
+  url = url + '?'
+  if (search) url += `&q=${encodeURIComponent(search)}`
+  if (sort === 'price_asc') url += '&sort=price'
+  if (sort === 'price_desc') url += '&sort=price&order=desc'
 
+url = url + `limit=${limit}&skip=${page}`
+  const res = await fetch(url)
+  const data = await res.json()
+  return data
 
-const res = await axios.get(url)
-return res.data
 }
 
 
