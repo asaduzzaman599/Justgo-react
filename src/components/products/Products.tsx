@@ -1,15 +1,15 @@
 'use client'
-
-import ProductList from './ProductList'
 import ProductsFilterWrapper from './ProductsFilterWrapper'
 import ProductsTable from './ProductTable'
 
 
-
-export default function Products() {
+interface Props {
+  searchElemet?: ()=>React.ReactNode
+}
+export default function Products({searchElemet}: Props) {
 
   return (
-    <ProductsFilterWrapper>
+    <ProductsFilterWrapper searchElemet={searchElemet}>
       {/* <ProductList /> */}
       <ProductsTable />
     </ProductsFilterWrapper>

@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { Dialog, DialogBackdrop, DialogPanel } from '@headlessui/react'
-import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline'
+import { Bars3Icon, XMarkIcon, MagnifyingGlassIcon} from '@heroicons/react/24/outline'
 import { Link, NavLink } from 'react-router-dom'
 
 const navigation = [
@@ -33,14 +33,6 @@ export default function Nav() {
             </button>
           </div>
 
-          {/* Logo */}
-          <Link to="/products" className="flex items-center">
-            <img
-              src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=600"
-              alt="Logo"
-              className="h-8 w-auto"
-            />
-          </Link>
 
           {/* Desktop navigation */}
           <div className="hidden lg:flex gap-8">
@@ -62,6 +54,11 @@ export default function Nav() {
                 </NavLink>
             ))}
           </div>
+          
+          <Link to="/products/search" className="ml-2 p-2 text-gray-400 hover:text-gray-500">
+            <span className="sr-only">Search</span>
+              <MagnifyingGlassIcon aria-hidden="true" className="size-6" />
+          </Link>
         </div>
       </nav>
 

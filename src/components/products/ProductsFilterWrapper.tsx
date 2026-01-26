@@ -1,19 +1,28 @@
 'use client'
 
 import { useState } from 'react'
-import { Dialog, DialogBackdrop, DialogPanel, Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/react'
+import { Dialog, DialogBackdrop, DialogPanel, Disclosure, DisclosureButton, DisclosurePanel, Menu,
+  MenuButton,
+  MenuItem,
+  MenuItems, } from '@headlessui/react'
 import { XMarkIcon } from '@heroicons/react/24/outline'
 import { ChevronDownIcon, PlusIcon } from '@heroicons/react/20/solid'
 import { useCategories } from '../../hooks/products'
 import Loading from '../Loading'
 import { useProductFilters } from '../../store/product'
+import type { SortType } from '../../api/products'
 
 interface Props  {
   children: React.ReactNode
+  searchElemet?: ()=> React.ReactNode
 }
 
-export default function ProductsFilterWrapper({children}: Props) {
-  const { category, setCategory } = useProductFilters()
+const sortOptions : {name: string; value: SortType}[] = [
+  { name: 'Price: Low to High', value: 'price_asc' },
+  { name: 'Price: High to Low', value: 'price_desc' },
+]
+export default function ProductsFilterWrapper({children, searchElemet}: Props) {
+  const { category, setCategory, sort, setSort } = useProductFilters()
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
   const {data, isLoading} = useCategories()
 
@@ -129,22 +138,68 @@ const filters = [
             </DialogPanel>
           </div>
         </Dialog>
+          <section aria-labelledby="filter-heading" className="flex items-center gap-40 border-b border-gray-200 py-6 px-8 justify-between">
+          <h2 id="filter-heading" className="sr-only">
+            Product filters
+          </h2>
 
-        <main className="mx-auto max-w-2xl px-4 py-16 sm:px-6 sm:py-24 lg:max-w-7xl lg:px-8">
-         
+          <div className="flex items-center gap-4 lg:mx-12 mx-0 ">
+            <Menu as="div" className="relative inline-block text-left">
+              <MenuButton className="group inline-flex justify-center text-sm font-medium text-gray-700 hover:text-gray-900">
+                Sort
+                <ChevronDownIcon
+                  aria-hidden="true"
+                  className="-mr-1 ml-1 size-5 shrink-0 text-gray-400 group-hover:text-gray-500"
+                />
+              </MenuButton>
 
-          <div className="pt-12 lg:grid lg:grid-cols-3 lg:gap-x-8 xl:grid-cols-4">
-            <aside>
-              <h2 className="sr-only">Filters</h2>
+              <MenuItems
+                transition
+                className="absolute left-0 z-10 mt-2 w-40 origin-top-left rounded-md bg-white shadow-2xl ring-1 ring-black/5 transition focus:outline-none data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in"
+              >
+                 <div className="py-1">
+                    {sortOptions.map((option) => {
+                      const isActive = sort === option.value
 
-              <button
+                      return (
+                        <MenuItem key={option.value}>
+                          <button
+                            onClick={() => setSort(option.value)}
+                            className={`block w-full px-4 py-2 text-left text-sm font-medium
+                              ${isActive ? 'bg-gray-100 text-indigo-600' : 'text-gray-900'}
+                              data-[focus]:bg-gray-100`}
+                          >
+                            {option.name}
+                          </button>
+                        </MenuItem>
+                      )
+                    })}
+                  </div>
+              </MenuItems>
+            </Menu>
+                    {searchElemet && 
+                    <>
+                    <div className='border-l border-gray-200'></div>
+                      {searchElemet()}
+                    </>}
+
+            
+          </div>
+           {!searchElemet && <button
                 type="button"
                 onClick={() => setMobileFiltersOpen(true)}
-                className="inline-flex items-center lg:hidden"
+                className="inline-flex items-right lg:hidden"
               >
                 <span className="text-sm font-medium text-gray-700">Filters</span>
                 <PlusIcon aria-hidden="true" className="ml-1 size-5 shrink-0 text-gray-400" />
-              </button>
+              </button>}
+        </section>
+        <main className="mx-auto max-w-2xl px-4 sm:px-6 lg:max-w-7xl lg:px-8">
+         
+
+          <div className={`pt-6 lg:grid ${!searchElemet ?'lg:grid-cols-3 xl:grid-cols-4': ''} lg:gap-x-8 `}>
+            {!searchElemet && <aside>
+              <h2 className="sr-only">Filters</h2>
 
               <div className="hidden lg:block">
                 <form className="divide-y divide-gray-200">
@@ -199,10 +254,10 @@ const filters = [
                   ))}
                 </form>
               </div>
-            </aside>
+            </aside>}
 
             {/* Product grid */}
-            <div className=" lg:col-span-2 lg:mt-0 xl:col-span-3 h-full overflow-auto">
+            <div className="mx-auto lg:col-span-2 lg:mt-0 xl:col-span-3 h-full overflow-auto">
                 {children}
             </div>
           </div>

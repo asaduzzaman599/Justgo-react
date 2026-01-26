@@ -4,6 +4,7 @@ import ProductDetailsPage from './../pages/ProductDetailsPage'
 import ProductsPage from './../pages/ProductsPage'
 import CategoriesPage from './../pages/CategoriesPage'
 import SettingsPage from './../pages/SettingsPage'
+import ProductsSearchPage from '../pages/ProductsSearchPage'
 
 const AppRouter = () => {
     return (
@@ -12,7 +13,7 @@ const AppRouter = () => {
             <Route path="/products" element={<ProductsPage />} />
             <Route path="/products/:productId" element={<ProductDetailsPage />} />
             <Route path="/products/categories" element={<CategoriesPage />} />
-            <Route path="/products/search" element={<ProductsPage />} />
+            <Route path="/products/search" element={<ProductsSearchPage />} />
             <Route path="/settings" element={<SettingsPage />} />
         </Routes>
     );

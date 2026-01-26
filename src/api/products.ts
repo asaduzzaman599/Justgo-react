@@ -20,14 +20,18 @@ export async function fetchProducts({
 
  const limit = 20
   let url = `${BASE}/products`
+  const queies = []
 
   if (category) url += `/category/${encodeURIComponent(category)}`
-  url = url + '?'
-  if (search) url += `&q=${encodeURIComponent(search)}`
-  if (sort === 'price_asc') url += '&sort=price'
-  if (sort === 'price_desc') url += '&sort=price&order=desc'
+  if (search){
+     url += `/search`
+      queies.push(`q=${encodeURIComponent(search)}`)
+    }
+  if (sort === 'price_asc' || !sort) queies.push('sortBy=price')
+  if (sort === 'price_desc') queies.push('sortBy=price&order=desc')
 
-url = url + `limit=${limit}&skip=${page}`
+  queies.push(`limit=${limit}&skip=${page}`)
+  if(queies.length)url = url+ '?' + queies.join('&')
   const res = await fetch(url)
   const data = await res.json()
   return data
