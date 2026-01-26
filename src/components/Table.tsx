@@ -13,6 +13,7 @@ export default function Table<T extends { id: number }>({
   items,
   onSelectItem
 }: Props<T>) {
+  if(!items?.length) return <div className="w-100 flex justify-center">No data!</div>
   return (
     <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white shadow">
       <table className="relative min-w-full divide-y divide-gray-300">
