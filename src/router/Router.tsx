@@ -10,7 +10,7 @@ const AppRouter = () => {
         <Routes>
             <Route path="/" element={<Navigate to="/products" />} />
             <Route path="/products" element={<ProductsPage />} />
-            <Route path="/products/:id" element={<ProductDetailsPage />} />
+            <Route path="/products/:productId" element={<ProductDetailsPage />} />
             <Route path="/products/categories" element={<CategoriesPage />} />
             <Route path="/products/search" element={<ProductsPage />} />
             <Route path="/settings" element={<SettingsPage />} />

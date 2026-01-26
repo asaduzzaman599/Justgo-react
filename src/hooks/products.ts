@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { fetchCategories, fetchProduct, fetchProducts } from '../api/products'
+import type { ProductType } from '../types/product'
 
 
 export function useProducts() {
@@ -11,7 +12,7 @@ queryFn: () => fetchProducts(),
 
 
 export function useProduct(id: string) {
-return useQuery({
+return useQuery<ProductType>({
 queryKey: ['product', id],
 queryFn: () => fetchProduct(id),
 })

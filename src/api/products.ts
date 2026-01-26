@@ -17,7 +17,7 @@ return res.data
 
 export async function fetchProduct(id: string) {
 const res = await axios.get(`${BASE}/products/${id}`)
-return res.data()
+return res.data
 }
 
 
