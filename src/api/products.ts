@@ -4,7 +4,7 @@ const BASE = import.meta.env.VITE_API_BASE_URL
 
 
 export async function fetchProducts() {
-
+    
 
 const url = `${BASE}/products?limit=20&skip=0`
 

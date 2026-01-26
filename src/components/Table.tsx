@@ -5,11 +5,13 @@ interface Header<T> {
 interface Props<T> {
     headers: Header<T>[]
     items: T[]
+    onSelectItem?: (item: T) => void
 }
 
 export default function Table<T extends { id: number }>({
   headers,
   items,
+  onSelectItem
 }: Props<T>) {
   return (
     <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white shadow">
@@ -32,6 +34,7 @@ export default function Table<T extends { id: number }>({
             <tr
               key={item.id}
               className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-0 cursor-pointer hover:shadow-sm hover:bg-gray-50 "
+                onClick={()=>onSelectItem && onSelectItem(item)}
             >
               {headers.map(({ key }) => (
                 <td

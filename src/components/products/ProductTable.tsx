@@ -1,5 +1,5 @@
 
-import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import Table from '../Table'
 import type { ProductType } from '../../types/product'
 import type { TableHeaderType } from '../../types/table'
@@ -9,7 +9,7 @@ import { useProducts } from '../../hooks/products'
 export default function ProductsTable() {
     
       const {data, isLoading} = useProducts()
-
+    const navigate = useNavigate()
 
 if (isLoading) return <div className="p-6">Loading...</div>
 
@@ -24,7 +24,7 @@ const productHeaders: TableHeaderType<ProductType> = [
 return (
 <div className="p-6">
 
-<Table<ProductType> headers={productHeaders} items={data?.products}  />
+<Table<ProductType> headers={productHeaders} items={data?.products} onSelectItem={(item: ProductType)=>navigate(`/products/${item.id}`)}  />
 
 </div>
 )
