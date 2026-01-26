@@ -1,11 +1,9 @@
 import { useNavigate } from "react-router-dom"
 import { useCategories } from "../../hooks/products"
-import { useProductFilters } from "../../store/product"
 
 
 export default function Categories() {
   const { data, isLoading } = useCategories()
-  const { setCategory } = useProductFilters()
   const navigate = useNavigate()
 
   if (isLoading)
@@ -16,8 +14,7 @@ export default function Categories() {
     )
 
     const onToggle = (category: string)=>{
-      setCategory(category)
-      navigate('/products')
+      navigate(`/products?category=${category}`)
     }
   return (
     <div className="p-6 container mx-auto">
