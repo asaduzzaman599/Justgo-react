@@ -1,9 +1,7 @@
-interface Header<T> {
-    label: string,
-    key:  keyof T
-}
+import type { TableHeaderType } from "../types/table"
+
 interface Props<T> {
-    headers: Header<T>[]
+    headers: TableHeaderType<T>
     items: T[]
     onSelectItem?: (item: T) => void
 }
@@ -37,12 +35,12 @@ export default function Table<T extends { id: number }>({
               className="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-0 cursor-pointer hover:shadow-sm hover:bg-gray-50 "
                 onClick={()=>onSelectItem && onSelectItem(item)}
             >
-              {headers.map(({ key }) => (
+              {headers.map(({ key,action }) => (
                 <td
                   key={key.toString() + item.id}
                   className="px-5 py-4 text-sm text-gray-700 whitespace-nowrap"
                 >
-                  {String(item[key] ?? '--')}
+                  {action? action(item) : String(item[key] ?? '--')}
                 </td>
               ))}
             </tr>

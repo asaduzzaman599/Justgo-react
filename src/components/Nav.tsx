@@ -4,16 +4,13 @@ import { useState } from 'react'
 import { Dialog, DialogBackdrop, DialogPanel } from '@headlessui/react'
 import { Bars3Icon, XMarkIcon, MagnifyingGlassIcon} from '@heroicons/react/24/outline'
 import { Link, NavLink } from 'react-router-dom'
+import classNames from '../utils/classNames'
 
 const navigation = [
   { name: 'Products', to: '/products' },
   { name: 'Categories', to: '/products/categories' },
   { name: 'Settings', to: '/settings' },
 ]
-
-function classNames(...classes: string[]) {
-  return classes.filter(Boolean).join(' ')
-}
 
 export default function Nav() {
   const [open, setOpen] = useState(false)

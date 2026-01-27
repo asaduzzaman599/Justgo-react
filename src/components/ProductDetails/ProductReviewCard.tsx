@@ -1,15 +1,13 @@
 import { useMemo } from 'react';
 import type { Review } from '../../types/product';
-import { StarIcon } from '@heroicons/react/20/solid'
+import classNames from '../../utils/classNames';
+import Rating from '../Rating';
 
 interface Props {
     review: Review
     reviewIdx: number
 }
 
-function classNames(...classes: string[]) {
-  return classes.filter(Boolean).join(' ')
-}
 const ProductReviewCard = ({review, reviewIdx}: Props) => {
     
     const reviewDate = useMemo(
@@ -28,16 +26,7 @@ return (
                                 </p>
         
                                 <div className="mt-4 flex items-center">
-                                  {[0, 1, 2, 3, 4].map((rating) => (
-                                    <StarIcon
-                                      key={rating}
-                                      aria-hidden="true"
-                                      className={classNames(
-                                        review.rating > rating ? 'text-yellow-400' : 'text-gray-300',
-                                        'size-5 shrink-0',
-                                      )}
-                                    />
-                                  ))}
+                                  {review?.rating && <Rating rating={review.rating} />}
                                 </div>
                                 <p className="sr-only">{review.rating} out of 5 stars</p>
         

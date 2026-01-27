@@ -35,8 +35,9 @@ return ctx
 }
 
 export function formatCurrency(
-  value: number
-): string {
+  value?: number
+) {
+  if(!value) return value
   const currency = localStorage.getItem('currency') as Currency
   if(!currency) return `${value}`
   const config = CURRENCY_MAP[currency]

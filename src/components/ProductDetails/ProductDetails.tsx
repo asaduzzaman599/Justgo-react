@@ -1,14 +1,11 @@
 import { Fragment, useMemo } from 'react'
-import { StarIcon } from '@heroicons/react/20/solid'
 import { Tab, TabGroup, TabList, TabPanel, TabPanels } from '@headlessui/react'
 import { useProduct } from '../../hooks/products'
 import Loading from '../Loading'
 import ProductDetailsImagePannel from './ProductDetailsImagePanel'
 import ProductReviewCard from './ProductReviewCard'
-
-function classNames(...classes: string[]) {
-  return classes.filter(Boolean).join(' ')
-}
+import { formatCurrency } from '../../hooks/settings'
+import Rating from '../Rating'
 
 interface Props {
     productId: string
@@ -65,16 +62,7 @@ export default function ProductDetails({productId}: Props) {
               <div>
                 <h3 className="sr-only">Reviews</h3>
                 <div className="flex items-center">
-                  {[0, 1, 2, 3, 4].map((rating) => (
-                    <StarIcon
-                      key={rating}
-                      aria-hidden="true"
-                      className={classNames(
-                        data?.rating ?? 0 > rating ? 'text-yellow-400' : 'text-gray-300',
-                        'size-5 shrink-0',
-                      )}
-                    />
-                  ))}
+                  {data?.rating && <Rating rating={data?.rating} />}
                 </div>
               </div>
             </div>
@@ -86,7 +74,7 @@ export default function ProductDetails({productId}: Props) {
                 type="button"
                 className="flex w-full items-center justify-center rounded-md border border-transparent bg-indigo-600 px-8 py-3 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-50"
               >
-                Pay {data?.price}
+                Pay {formatCurrency(data?.price)}
               </button>
             </div>
 
