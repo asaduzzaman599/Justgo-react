@@ -24,8 +24,7 @@ Check the live demo here: [Product Explorer Preview](https://starlit-platypus-ff
 
 ## Setup
 
-1. :
-   git clone https://github.com/asaduzzaman599/Justgo-react.git
+1. **git clone**: https://github.com/asaduzzaman599/Justgo-react.git
    cd product-explorer-dashboard
 
 2. **Install dependencies**:
