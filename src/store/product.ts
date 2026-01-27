@@ -19,7 +19,7 @@ clearAll: () => void
 export const useProductFilters = create<FilterState>((set) => ({
 search: '',
 category: null,
-sort: 'price_asc',
+sort: null,
 setSearch: (search) => set({ search, category: undefined }),
 setCategory: (category) => set({ category, search: '' }),
 setSort: (sort) => set({ sort }),

@@ -34,3 +34,16 @@ if (!ctx) throw new Error('CurrencyContext missing')
 return ctx
 }
 
+export function formatCurrency(
+  value: number
+): string {
+  const currency = localStorage.getItem('currency') as Currency
+  if(!currency) return `${value}`
+  const config = CURRENCY_MAP[currency]
+
+  return new Intl.NumberFormat(config.locale, {
+    style: 'currency',
+    currency: config.code,
+    currencyDisplay: 'symbol',
+  }).format(value)
+}

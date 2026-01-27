@@ -71,7 +71,6 @@ interface Props {
 }
 export default function ProductDetails({productId}: Props) {
     const {data, isLoading} = useProduct(productId)
-    console.log(data)
 
        const highlights =  useMemo(()=>{
         if(!data) return []
