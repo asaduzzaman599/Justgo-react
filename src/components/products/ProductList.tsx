@@ -1,4 +1,5 @@
 import { useProducts } from "../../hooks/products"
+import type { ProductsResponse } from "../../types/product"
 import Loading from "../Loading"
 import ProductCard from "./ProductCard"
 
@@ -13,7 +14,7 @@ export default function ProductList() {
         </h2>
 
         <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-8">
-          {data?.products?.map((product) => <ProductCard key={product.id} product={product} />)}
+          {(data as unknown as ProductsResponse)?.products?.map((product) => <ProductCard key={product.id} product={product} />)}
         </div>
       </div>
     </div>

@@ -43,5 +43,11 @@ export interface Meta {
   barcode: string
   qrCode: string
 }
+export interface ProductsResponse {
+  products: ProductType[];
+  total: number;
+  skip: number;
+  limit: number;
+}
 
 export type AvailabilityStatus = 'In Stock' | 'Out of Stock' | 'Low Stock'

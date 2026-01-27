@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import type { Review } from '../../types/product';
 import { StarIcon } from '@heroicons/react/20/solid'
 

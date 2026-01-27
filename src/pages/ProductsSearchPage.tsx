@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import Products from '../components/products/Products';
 // import ProductSearch from '../components/products/ProductSearch';
 import { MagnifyingGlassIcon } from '@heroicons/react/24/outline';

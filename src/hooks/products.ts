@@ -11,7 +11,7 @@ export function useProducts() {
     //  keepPreviousData: true,
     queryKey: ['products', { search, category, sort }],
     queryFn: async ({ pageParam = 0 }) => {
-      return fetchProducts({ page: pageParam, search, category, sort })
+      return fetchProducts({ page: pageParam as number, search, category, sort })
     },
     getNextPageParam: (lastPage, allPages) => {
       const loadedItems = allPages.reduce((acc, p) => acc + p.products?.length, 0)

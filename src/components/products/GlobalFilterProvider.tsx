@@ -14,7 +14,7 @@ const GlobalFilterProvider = ({children}: Props) => {
         const category = searchParams.get('category')
         const search = searchParams.get('q')
         setAll({sort, category, search})
-    }, [location])
+    }, [location.pathname])
 
     useEffect(()=>{
         if(search) setSearchParams({

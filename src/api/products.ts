@@ -32,8 +32,8 @@ export async function fetchProducts({
 
   queies.push(`limit=${limit}&skip=${page}`)
   if(queies.length)url = url+ '?' + queies.join('&')
-  const res = await fetch(url)
-  const data = await res.json()
+  const res = await axios.get(url)
+  const data = res.data
   return data
 
 }
