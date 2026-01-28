@@ -138,9 +138,9 @@ const filters = [
             </DialogPanel>
           </div>
         </Dialog>
-          <section aria-labelledby="filter-heading" className="flex items-center gap-40 border-b border-gray-200 py-6 px-8 justify-between">
+          <section aria-labelledby="filter-heading" className="sticky top-16 z-30 py-4 flex items-center gap-40 border-b border-gray-200  px-8 justify-between bg-white">
           <h2 id="filter-heading" className="sr-only">
-            Product filters
+            Product filtersg
           </h2>
 
           <div className="flex items-center gap-4 lg:mx-12 mx-0 ">
@@ -201,7 +201,7 @@ const filters = [
             {!searchElemet && <aside>
               <h2 className="sr-only">Filters</h2>
 
-              <div className="hidden lg:block">
+              <div className="hidden lg:block lg:sticky top-40 h-100 overflow-auto z-20">
                 <form className="divide-y divide-gray-200">
                   {filters.map((section) => (
                     <div key={section.name} className="py-10 first:pt-0 last:pb-0">
@@ -257,7 +257,7 @@ const filters = [
             </aside>}
 
             {/* Product grid */}
-            <div className="mx-auto lg:col-span-2 lg:mt-0 xl:col-span-3 h-full overflow-auto">
+            <div className="mx-auto lg:col-span-2 lg:mt-0 xl:col-span-3 h-full overflow-auto z-10">
                 {children}
             </div>
           </div>
